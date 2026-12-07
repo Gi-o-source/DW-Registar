@@ -35,7 +35,7 @@ This is the **minimum** for full marks in each criterion. Doing less loses point
 | 3.3 | **Fact load.** Row count of your fact table. A query that proves no fact row has a missing key, and that every key exists in its dimension. |
 | 3.4 | **Audit totals.** Source rows = loaded + rejected + duplicates removed, with every difference explained. |
 | 3.5 | **Tests.** Your test results table with at least one test each of completeness, validity, uniqueness and freshness. |
-| 3.6 | **Rejects.** The reject table grouped by reason, and 3 sample rows. |
+| 3.6 | **Rejects.** The reject table grouped by reason, and 3 sample rows. |   
 | 3.7 | **Incremental load (file 02).** Watermark before and after. Rows picked up, split into inserted and updated. One changed row before and after. Audit totals again. |
 | 3.8 | **Ready for a schema change.** A query on `information_schema.columns` that lists the columns of your source tables next to the columns your staging expects, so that a new or missing column shows up at once. You will use it in Long Test 4. |
 | 3.9 | **Rerun.** Totals before and after running the whole load again: equal. |

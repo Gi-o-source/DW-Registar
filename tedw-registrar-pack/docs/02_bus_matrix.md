@@ -5,7 +5,7 @@ every dimension your fact table uses, and add your own dimensions in the last co
 
 | Business process (office) | Fact table | dim_date | dim_term | dim_student | dim_program | dim_college | dim_course | dim_section | Your own dimensions |
 |---|---|---|---|---|---|---|---|---|---|
-| Enrollment (Registrar) | | | | | | | | | |
+| Enrollment (Registrar) |X |X |X |X |X |X |X |X |dim_enrollment_status |
 | Grading (Grades) | | | | | | | | | |
 | Billing and payments (Student Accounts) | | | | | | | | | |
 | LMS activity (LMS) | | | | | | | | | |
@@ -21,7 +21,7 @@ Mark them with X when your questions group by them.
 Each group reads the star schema of the next group and writes five sentences: one thing that is clear, one thing that
 could break, one question about the grain, one about a dimension, and one suggestion.
 
-| Your group | You review |
+| Your group | You review | 
 |---|---|
 | Project Group 1 | Project Group 2 |
 | Project Group 2 | Project Group 3 |

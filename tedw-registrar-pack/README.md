@@ -104,3 +104,24 @@ Your teacher has the expected counts for each step and will compare.
 
 The CSV files hold the same rows as the SQL files. Use them if your group loads with dbt or Python.
 An empty value in a CSV arrives as `NULL` in the database.
+
+## Rebuild the mart on a fresh laptop
+
+Run these commands in order from the repository root (`psql` or pgAdmin PSQL Tool):
+
+```bash
+createdb tedw
+psql -d tedw -f shared/01_shared_dimensions.sql
+psql -d tedw -f source/01_registrar_source.sql
+psql -d tedw -v load_type=full -f etl/run_all.sql
+
+# Apply change batch and run incremental load
+psql -d tedw -f source/02_registrar_changes.sql
+psql -d tedw -v load_type=incremental -f etl/run_all.sql
+
+# Build governed metric view, apply RLS, and verify
+psql -d tedw -f sql/53_metric_view.sql
+psql -d tedw -f sql/61_rls.sql
+psql -d tedw -f sql/35_test_results.sql
+psql -d tedw -f sql/39_rerun_totals.sql
+```
